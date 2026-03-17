@@ -6,9 +6,11 @@ import {
   ArrowDownRight,
   BarChart3,
   RefreshCw,
+  Sparkles,
 } from 'lucide-react'
-import { eli15Summary, getAssetContent } from '../data/mockData'
+import { getAssetContent } from '../data/mockData'
 import { useMarketData } from '../hooks/useMarketData'
+import { useExplanations } from '../hooks/useExplanations'
 import ShockCard from '../components/ShockCard'
 import MoveCard from '../components/MoveCard'
 import ELI15Section from '../components/ELI15Section'
@@ -34,13 +36,34 @@ function formatDate(date) {
 }
 
 export default function HomePage() {
-  const { assets, loading, error, lastUpdated, refresh } = useMarketData()
+  const { assets, loading: priceLoading, error: priceError, lastUpdated, refresh: refreshPrices } = useMarketData()
+  const { explanations, dailySummary, meta, loading: explainLoading, refresh: refreshExplanations } = useExplanations()
 
-  // Enrich assets with editorial content
-  const enrichedAssets = assets.map((asset) => ({
-    ...asset,
-    ...(getAssetContent(asset.id) || {}),
-  }))
+  const loading = priceLoading
+  const error = priceError
+
+  // Merge: live prices + AI explanations + fallback editorial content
+  const enrichedAssets = assets.map((asset) => {
+    const aiExplanation = explanations[asset.id]
+    const fallbackContent = getAssetContent(asset.id) || {}
+
+    // AI explanations override fallback editorial content when available
+    const shortWhy = aiExplanation?.shortWhy || fallbackContent.shortWhy
+    const whatItMeans = aiExplanation?.whatItMeans || fallbackContent.whatItMeans
+    const eli15 = aiExplanation?.eli15 || fallbackContent.eli15
+    const confidence = aiExplanation?.confidence || fallbackContent.confidence || 'medium'
+
+    return {
+      ...asset,
+      ...fallbackContent,
+      shortWhy,
+      whatItMeans,
+      eli15,
+      confidence,
+      confidenceReason: aiExplanation?.confidenceReason || null,
+      explanationSource: aiExplanation?.source || 'editorial',
+    }
+  })
 
   // Find the biggest absolute % mover for "Main Story"
   const mainStory = enrichedAssets.length > 0
@@ -49,10 +72,19 @@ export default function HomePage() {
       enrichedAssets[0])
     : null
 
+  // Dynamic ELI15 summary: AI-generated > static fallback
+  const eli15Text = dailySummary?.summary
+    || "Here's what's moving markets right now. Check back soon for an AI-generated summary of today's moves."
+
   // Market sentiment based on how many assets are up
   const upCount = enrichedAssets.filter((a) => a.direction === 'up').length
   const sentiment = upCount >= 6 ? 'Bullish' : upCount >= 4 ? 'Leaning Bullish' : upCount >= 3 ? 'Mixed' : 'Bearish'
   const sentimentColor = upCount >= 4 ? 'text-gain' : upCount >= 3 ? 'text-medium' : 'text-loss'
+
+  const handleRefreshAll = () => {
+    refreshPrices()
+    refreshExplanations()
+  }
 
   return (
     <div className="space-y-16 sm:space-y-20">
@@ -70,6 +102,9 @@ export default function HomePage() {
             <span className="text-xs font-medium text-dark-200 tracking-wide">
               Live data
               {lastUpdated && <> · Updated {formatTime(lastUpdated)}</>}
+              {meta?.aiEnabled && (
+                <> · <Sparkles className="inline h-3 w-3 text-accent-bright" /> AI explanations</>
+              )}
             </span>
           </div>
 
@@ -140,6 +175,7 @@ export default function HomePage() {
               </h2>
               <p className="text-sm text-dark-400 mt-0.5">
                 {enrichedAssets.length} assets tracked · Live prices
+                {meta?.aiEnabled && ' · AI analysis'}
               </p>
             </div>
           </div>
@@ -157,7 +193,7 @@ export default function HomePage() {
 
             {/* Refresh button */}
             <button
-              onClick={refresh}
+              onClick={handleRefreshAll}
               disabled={loading}
               className="p-2 rounded-lg text-dark-400 hover:text-white hover:bg-white/10 transition-all disabled:opacity-50"
               title="Refresh data"
@@ -171,7 +207,7 @@ export default function HomePage() {
         {loading && <LoadingSkeleton count={8} />}
 
         {error && !loading && (
-          <ErrorState message={error} onRetry={refresh} />
+          <ErrorState message={error} onRetry={handleRefreshAll} />
         )}
 
         {!loading && !error && (
@@ -205,7 +241,10 @@ export default function HomePage() {
 
       {/* ─── Explain Like I'm 15 ─── */}
       <section>
-        <ELI15Section summary={eli15Summary} />
+        <ELI15Section
+          summary={eli15Text}
+          source={dailySummary?.source}
+        />
       </section>
 
       {/* ─── Disclaimer ─── */}
@@ -219,8 +258,8 @@ export default function HomePage() {
           </span>
         </div>
         <p className="text-dark-500 text-xs max-w-lg mx-auto">
-          This is not financial advice. Market data provided for educational
-          purposes. Always do your own research before making investment decisions.
+          This is not financial advice. Explanations are AI-generated and may not
+          reflect all factors. Always do your own research before making investment decisions.
         </p>
       </div>
     </div>

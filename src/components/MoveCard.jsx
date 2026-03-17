@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Share2, ArrowUpRight, ArrowDownRight, Minus } from 'lucide-react'
+import { Share2, ArrowUpRight, ArrowDownRight, Minus, Sparkles } from 'lucide-react'
 import ConfidenceBadge from './ConfidenceBadge'
 import CategoryBadge from './CategoryBadge'
 import { formatPrice, shareAsImage } from '../utils/helpers'
@@ -117,11 +117,15 @@ export default function MoveCard({ move, index = 0 }) {
 
         {/* Footer */}
         <div className="flex items-center justify-between">
-          {move.confidence ? (
-            <ConfidenceBadge level={move.confidence} />
-          ) : (
-            <span />
-          )}
+          <div className="flex items-center gap-2">
+            {move.confidence && <ConfidenceBadge level={move.confidence} />}
+            {move.explanationSource === 'ai' && (
+              <span className="inline-flex items-center gap-1 text-[10px] text-dark-400">
+                <Sparkles className="h-2.5 w-2.5 text-accent-bright" />
+                AI
+              </span>
+            )}
+          </div>
           <span className="text-xs text-dark-500 group-hover:text-accent-bright transition-colors">
             Details →
           </span>
