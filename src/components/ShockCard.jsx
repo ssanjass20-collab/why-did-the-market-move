@@ -27,7 +27,7 @@ export default function ShockCard({ move }) {
               <Zap className="h-4 w-4 text-shock" />
             </div>
             <span className="text-shock text-sm font-bold uppercase tracking-wider">
-              Main Shock of the Day
+              Biggest Move Today
             </span>
           </div>
           <button
