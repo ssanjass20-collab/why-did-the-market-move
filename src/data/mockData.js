@@ -1,125 +1,86 @@
-export const marketMoves = [
-  {
-    id: 'bitcoin',
-    symbol: 'BTC',
-    name: 'Bitcoin',
-    category: 'crypto',
-    price: 87342.50,
-    change: 8.4,
-    direction: 'up',
-    isShock: true,
+/**
+ * Static content for each asset — explanations, context, etc.
+ * These are editorial content, not live data.
+ * In a real product, this would come from an AI/editorial API.
+ */
+export const assetContent = {
+  bitcoin: {
     confidence: 'high',
-    shortWhy: 'SEC approved spot Bitcoin ETF options trading, opening the floodgates for institutional money.',
-    whatItMeans: 'Big banks can now bet on Bitcoin more easily. When Wall Street gets excited, prices tend to surge. This could bring a lot more money into crypto.',
-    fullExplanation: 'The SEC greenlit options trading on spot Bitcoin ETFs, a move the industry has been waiting for since ETF approvals in early 2024. This enables sophisticated hedging strategies and dramatically increases the appeal for institutional portfolios. Combined with tightening supply post-halving, the market sees this as a major catalyst.',
-    relatedAssets: ['Ethereum (+5.2%)', 'Coinbase stock (+12%)', 'MicroStrategy (+9.1%)'],
-    watchNext: 'Volume on Bitcoin ETF options in the first week will signal real institutional appetite vs. hype. Watch for $90K resistance level.',
-    eli15: 'The government said big banks can make more kinds of bets on Bitcoin now, and everyone got really excited about it.',
-    timestamp: '2026-03-17T14:30:00Z',
+    shortWhy: 'Institutional momentum continues as Bitcoin ETF inflows stay elevated and post-halving supply dynamics tighten.',
+    whatItMeans: 'Big banks are still piling into Bitcoin through ETFs. When Wall Street is buying, it usually pushes prices higher. Supply is also getting scarcer after the halving.',
+    fullExplanation: 'Bitcoin continues to see sustained institutional interest through spot ETFs, with cumulative net inflows exceeding expectations. The post-halving supply reduction is creating scarcity dynamics while demand from institutional allocators remains strong. Macro tailwinds from potential rate cuts add further support.',
+    relatedAssets: ['Ethereum', 'Coinbase stock', 'MicroStrategy'],
+    watchNext: 'Watch ETF flow data weekly. A sustained drop in inflows could signal fading institutional appetite.',
+    eli15: 'Big investors keep buying Bitcoin through special funds, and there\'s less new Bitcoin being created. More demand + less supply = price goes up.',
   },
-  {
-    id: 'ethereum',
-    symbol: 'ETH',
-    name: 'Ethereum',
-    category: 'crypto',
-    price: 3842.15,
-    change: 5.2,
-    direction: 'up',
-    isShock: false,
+  ethereum: {
     confidence: 'high',
-    shortWhy: 'Ethereum rallied alongside Bitcoin on ETF momentum, plus rising L2 activity hit new records.',
-    whatItMeans: 'When Bitcoin pumps, Ethereum usually follows. But Ethereum also has its own story — more apps are being built on it than ever, which drives demand for ETH.',
-    fullExplanation: 'Ethereum benefited from the broader crypto rally triggered by Bitcoin ETF options approval. Additionally, Layer 2 networks (Arbitrum, Base, Optimism) posted record transaction volumes, signaling growing real-world usage. Spot Ethereum ETF inflows also accelerated, with $340M in net inflows this week.',
-    relatedAssets: ['Bitcoin (+8.4%)', 'Arbitrum (+7.8%)', 'Lido DAO (+6.1%)'],
-    watchNext: 'Ethereum\'s Pectra upgrade scheduled for next month. If it ships on time, expect another leg up.',
-    eli15: 'Ethereum went up because Bitcoin went up, and also because more people are actually using it for apps and stuff.',
-    timestamp: '2026-03-17T14:45:00Z',
+    shortWhy: 'Layer 2 activity hits new records while spot ETH ETF inflows accelerate. The ecosystem is growing.',
+    whatItMeans: 'More apps are being built on Ethereum than ever. When the platform gets more useful, demand for ETH rises. ETF inflows show Wall Street is interested too.',
+    fullExplanation: 'Ethereum\'s Layer 2 networks (Arbitrum, Base, Optimism) posted record transaction volumes, signaling growing real-world usage. Spot Ethereum ETF inflows have accelerated alongside broader crypto market momentum. The upcoming Pectra upgrade is expected to improve scalability further.',
+    relatedAssets: ['Bitcoin', 'Arbitrum', 'Lido DAO'],
+    watchNext: 'Ethereum\'s Pectra upgrade timeline is the key catalyst. L2 transaction volume trends signal ecosystem health.',
+    eli15: 'More people are actually using Ethereum for apps and stuff, and big investors are buying it through special funds too.',
   },
-  {
-    id: 'sp500',
-    symbol: 'SPX',
-    name: 'S&P 500',
-    category: 'index',
-    price: 5892.30,
-    change: 1.7,
-    direction: 'up',
-    isShock: false,
+  sp500: {
     confidence: 'high',
-    shortWhy: 'Fed signaled rate cuts may come sooner than expected after softer inflation data.',
-    whatItMeans: 'Lower interest rates make borrowing cheaper for companies and people. Stocks usually go up when rates drop because businesses can grow faster.',
-    fullExplanation: 'February CPI came in at 2.4% year-over-year, below the 2.6% consensus. Fed Chair Powell remarked the data was "encouraging" and markets immediately priced in a June cut as 85% probable, up from 52% last week. Tech and growth stocks led the rally.',
-    relatedAssets: ['NASDAQ (+2.3%)', '10Y Treasury yield (-8bps)', 'Gold (+0.9%)'],
-    watchNext: 'Next FOMC meeting in 3 weeks. If March jobs data stays moderate, June cut becomes near-certain.',
-    eli15: 'Prices aren\'t going up as fast anymore, so the government might make it cheaper to borrow money soon. That\'s good for businesses.',
-    timestamp: '2026-03-17T16:00:00Z',
+    shortWhy: 'Markets react to the latest economic data and Fed commentary on the interest rate path.',
+    whatItMeans: 'The S&P 500 reflects how investors feel about the overall economy. Rate expectations and earnings drive most of the daily movement.',
+    fullExplanation: 'The S&P 500 moves primarily on macroeconomic signals — inflation data, employment reports, and Fed commentary. Corporate earnings season and sector rotation also drive significant intraday moves. The index is a barometer for overall market sentiment.',
+    relatedAssets: ['Nasdaq', '10Y Treasury yield', 'Gold'],
+    watchNext: 'Next FOMC meeting and jobs report are the key events. Watch the 10Y yield for signals.',
+    eli15: 'This tracks the 500 biggest US companies. It goes up when people think the economy is doing well and down when they\'re worried.',
   },
-  {
-    id: 'nasdaq',
-    symbol: 'QQQ',
-    name: 'Nasdaq',
-    category: 'index',
-    price: 18724.50,
-    change: 2.3,
-    direction: 'up',
-    isShock: false,
+  nasdaq: {
     confidence: 'high',
-    shortWhy: 'Tech stocks surged on rate cut expectations. AI stocks led the charge with mega-cap earnings beats.',
-    whatItMeans: 'Tech companies benefit the most when interest rates drop because they borrow a lot to grow. Lower rates = higher valuations for growth stocks.',
-    fullExplanation: 'The Nasdaq outperformed broader indices as rate-sensitive tech and growth names rallied hard on dovish Fed signals. Mega-cap tech earnings from last week continued to drive momentum, with cloud and AI spending figures exceeding estimates across the board. The "Magnificent 7" contributed over 60% of the day\'s gains.',
-    relatedAssets: ['S&P 500 (+1.7%)', 'SOXX Semiconductor ETF (+3.1%)', 'ARKK (+4.5%)'],
-    watchNext: 'Nvidia earnings next week could set the tone for the entire tech sector. Watch for AI capex guidance.',
-    eli15: 'Tech companies like Apple and Google went up a lot because it looks like borrowing money is about to get cheaper, and tech companies love cheap money.',
-    timestamp: '2026-03-17T16:00:00Z',
+    shortWhy: 'Tech stocks move on rate expectations and AI spending momentum from mega-cap earnings.',
+    whatItMeans: 'The Nasdaq is heavy on tech. When interest rates look like they\'ll drop, tech stocks rally because cheap money fuels growth companies.',
+    fullExplanation: 'The Nasdaq is disproportionately weighted toward technology and growth stocks, making it highly sensitive to interest rate expectations. AI capex cycles, mega-cap earnings, and semiconductor demand trends are the primary fundamental drivers in the current environment.',
+    relatedAssets: ['S&P 500', 'Semiconductor ETF', 'ARKK'],
+    watchNext: 'Mega-cap tech earnings and AI capex guidance set the tone. Watch for rate-cut probability shifts.',
+    eli15: 'This tracks mostly tech companies like Apple and Google. They love cheap borrowing, so when rates might drop, this index rips.',
   },
-  {
-    id: 'gold',
-    symbol: 'XAU',
-    name: 'Gold',
-    category: 'commodity',
-    price: 2284.60,
-    change: 2.1,
-    direction: 'up',
-    isShock: false,
+  gold: {
     confidence: 'medium',
-    shortWhy: 'Geopolitical tensions in Eastern Europe escalated. Investors fled to safe-haven assets.',
-    whatItMeans: 'When the world feels uncertain, people buy gold because it\'s been valuable for thousands of years. It\'s the "I\'m scared" investment.',
-    fullExplanation: 'New satellite imagery revealed significant military buildups near the Moldova-Transnistria border, raising fears of another European flashpoint. Combined with dovish Fed signals lowering real yields, gold attracted significant safe-haven flows. Central bank gold purchases also remain near record levels.',
-    relatedAssets: ['Silver (+1.8%)', 'Swiss Franc (+0.6%)', 'Defense stocks (+3.2%)'],
-    watchNext: 'Diplomatic talks scheduled for Thursday. De-escalation could reverse gold\'s gains quickly.',
-    eli15: 'There\'s scary military stuff happening in Europe, so people are buying gold because they trust it when things get weird.',
-    timestamp: '2026-03-17T14:00:00Z',
+    shortWhy: 'Geopolitical uncertainty and central bank buying continue to support gold as a safe-haven asset.',
+    whatItMeans: 'When the world feels uncertain, people buy gold. Central banks are also stockpiling it at record rates, which keeps demand high.',
+    fullExplanation: 'Gold benefits from a combination of geopolitical risk premiums, dovish monetary policy expectations lowering real yields, and sustained central bank purchases near record levels. It serves as both an inflation hedge and a safe-haven asset during periods of elevated uncertainty.',
+    relatedAssets: ['Silver', 'Swiss Franc', 'Defense stocks'],
+    watchNext: 'Geopolitical developments and real yield movements are the key drivers. Central bank purchase reports matter too.',
+    eli15: 'Gold goes up when people are scared about the world. Countries are also buying tons of it, which pushes the price higher.',
   },
-  {
-    id: 'oil',
-    symbol: 'WTI',
-    name: 'Crude Oil',
-    category: 'commodity',
-    price: 72.15,
-    change: -3.8,
-    direction: 'down',
-    isShock: false,
+  oil: {
     confidence: 'high',
-    shortWhy: 'OPEC+ surprise decision to increase production by 500K barrels/day starting April.',
-    whatItMeans: 'More oil means lower gas prices for you. But it also signals OPEC is worried about losing market share to US shale producers.',
-    fullExplanation: 'In an unexpected move, OPEC+ agreed to boost output by 500,000 barrels/day, reversing months of supply cuts. The decision appears motivated by Saudi Arabia\'s frustration with quota cheating by Iraq and Kazakhstan, combined with resilient US shale production near record highs.',
-    relatedAssets: ['Exxon Mobil (-2.4%)', 'Chevron (-1.9%)', 'Energy ETF XLE (-2.8%)'],
-    watchNext: 'US inventory data on Wednesday. If stockpiles rise sharply, oil could test $70 support.',
-    eli15: 'The countries that produce oil decided to pump more of it. More supply = lower prices, like when a store has too much of something.',
-    timestamp: '2026-03-17T12:00:00Z',
+    shortWhy: 'Oil prices react to OPEC+ supply decisions and global demand signals from economic data.',
+    whatItMeans: 'Oil prices affect everything from gas prices to inflation. OPEC controls supply, and economic growth drives demand. The balance between these two moves the price.',
+    fullExplanation: 'Crude oil pricing is driven by the supply-demand balance, with OPEC+ production decisions on the supply side and global economic activity (especially China) on the demand side. US inventory data, geopolitical risk in producing regions, and the dollar\'s strength also play significant roles.',
+    relatedAssets: ['Exxon Mobil', 'Chevron', 'Energy ETF XLE'],
+    watchNext: 'Weekly US inventory data and OPEC+ meeting outcomes. China demand signals are the wildcard.',
+    eli15: 'Oil countries decide how much to pump, and the global economy decides how much it needs. When supply and demand don\'t match, prices swing.',
   },
-]
-
-export const mainShock = marketMoves.find((m) => m.isShock)
+  dxy: {
+    confidence: 'medium',
+    shortWhy: 'The dollar moves on relative interest rate expectations between the US and other major economies.',
+    whatItMeans: 'A stronger dollar makes imports cheaper but hurts US exporters and emerging markets. It also tends to pressure gold and commodities.',
+    fullExplanation: 'The US Dollar Index measures the dollar against a basket of major currencies (EUR, JPY, GBP, CAD, SEK, CHF). It\'s primarily driven by relative interest rate differentials, economic growth expectations, and safe-haven flows during global stress events.',
+    relatedAssets: ['Euro', 'Japanese Yen', 'Gold (inverse)'],
+    watchNext: 'Fed vs ECB/BOJ rate paths drive the dollar. Watch interest rate differentials and trade balance data.',
+    eli15: 'This measures how strong the US dollar is compared to other currencies. When the US economy looks stronger, the dollar gets stronger too.',
+  },
+  us10y: {
+    confidence: 'high',
+    shortWhy: 'Treasury yields reflect market expectations for inflation and the Fed\'s rate path.',
+    whatItMeans: 'The 10-year yield affects mortgage rates, car loans, and corporate borrowing costs. When it goes up, borrowing gets more expensive for everyone.',
+    fullExplanation: 'The 10-year Treasury yield is the benchmark risk-free rate in the US. It\'s driven by inflation expectations, Fed policy outlook, government debt supply (Treasury auctions), and global demand for safe assets. It directly influences mortgage rates, corporate bond yields, and stock valuations.',
+    relatedAssets: ['S&P 500 (inverse)', '30Y Mortgage Rate', 'Corporate bonds'],
+    watchNext: 'CPI/PPI data and Fed dot plot projections. Treasury auction demand signals are also important.',
+    eli15: 'This is the interest rate the government pays to borrow money for 10 years. When it goes up, everything from home loans to car loans gets pricier.',
+  },
+}
 
 export const eli15Summary =
-  "Today was mostly good news for investors. The government might cut interest rates soon because prices aren't rising as fast — that's great for stocks. Bitcoin and Ethereum went crazy because big banks can now trade crypto more easily. The Nasdaq ripped higher on tech optimism. Oil dropped because OPEC is pumping more, which means cheaper gas. Gold went up because there's tension in Europe and people buy gold when they're nervous."
+  "Here's what's moving markets right now: Watch the Fed for clues on rate cuts — that drives everything from stocks to crypto. Bitcoin and Ethereum are riding institutional ETF momentum. Oil swings on OPEC supply decisions. Gold stays elevated because the world is uncertain. And the 10-year yield? That's the number that sets the price of borrowing for basically everyone."
 
-export const marketDate = 'March 17, 2026'
-
-export const lastUpdated = '6:14 PM UTC'
-
-export const marketSentiment = {
-  label: 'Bullish',
-  score: 72,
-  description: 'Markets are leaning positive today, driven by dovish Fed signals and crypto momentum.',
+export function getAssetContent(id) {
+  return assetContent[id] || null
 }

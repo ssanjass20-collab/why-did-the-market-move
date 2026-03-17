@@ -2,13 +2,16 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Zap, Share2, ArrowUpRight, ArrowDownRight } from 'lucide-react'
 import ConfidenceBadge from './ConfidenceBadge'
-import { formatPrice, formatChange, shareAsImage } from '../utils/helpers'
+import { formatPrice, shareAsImage } from '../utils/helpers'
 
 export default function ShockCard({ move }) {
   const cardRef = useRef(null)
   if (!move) return null
 
   const isUp = move.direction === 'up'
+  const changeStr = move.changePercent !== null && move.changePercent !== undefined
+    ? `${move.changePercent >= 0 ? '+' : ''}${move.changePercent.toFixed(2)}%`
+    : '—'
 
   return (
     <div
@@ -54,7 +57,7 @@ export default function ShockCard({ move }) {
               </div>
               <div className="flex items-baseline gap-4">
                 <span className="text-3xl sm:text-4xl font-bold text-white font-mono tracking-tight">
-                  ${formatPrice(move.price)}
+                  {move.isYield ? `${move.price?.toFixed(3)}%` : `$${formatPrice(move.price)}`}
                 </span>
                 <span
                   className={`flex items-center gap-1 text-xl sm:text-2xl font-bold font-mono ${
@@ -66,27 +69,31 @@ export default function ShockCard({ move }) {
                   ) : (
                     <ArrowDownRight className="h-6 w-6" />
                   )}
-                  {formatChange(move.change)}
+                  {changeStr}
                 </span>
               </div>
             </div>
           </div>
 
-          <p className="text-base sm:text-lg text-dark-200 leading-relaxed mb-4 max-w-3xl">
-            {move.shortWhy}
-          </p>
+          {move.shortWhy && (
+            <p className="text-base sm:text-lg text-dark-200 leading-relaxed mb-4 max-w-3xl">
+              {move.shortWhy}
+            </p>
+          )}
 
-          <div className="rounded-xl bg-dark-800/40 border border-white/5 p-4 mb-4 max-w-3xl">
-            <p className="text-xs font-medium text-dark-400 uppercase tracking-wider mb-1.5">
-              What it means for you
-            </p>
-            <p className="text-sm sm:text-base text-dark-200 leading-relaxed">
-              {move.whatItMeans}
-            </p>
-          </div>
+          {move.whatItMeans && (
+            <div className="rounded-xl bg-dark-800/40 border border-white/5 p-4 mb-4 max-w-3xl">
+              <p className="text-xs font-medium text-dark-400 uppercase tracking-wider mb-1.5">
+                What it means for you
+              </p>
+              <p className="text-sm sm:text-base text-dark-200 leading-relaxed">
+                {move.whatItMeans}
+              </p>
+            </div>
+          )}
 
           <div className="flex items-center gap-4">
-            <ConfidenceBadge level={move.confidence} />
+            {move.confidence && <ConfidenceBadge level={move.confidence} />}
             <span className="text-sm text-dark-400 hover:text-accent-bright transition-colors">
               Full breakdown →
             </span>
