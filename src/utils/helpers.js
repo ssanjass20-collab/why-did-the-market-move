@@ -1,32 +1,7 @@
-import html2canvas from 'html2canvas-pro'
-
-export async function shareAsImage(element, filename = 'market-move.png') {
-  if (!element) return
-
-  try {
-    const canvas = await html2canvas(element, {
-      backgroundColor: '#0a0a0f',
-      scale: 2,
-      useCORS: true,
-      logging: false,
-    })
-
-    const link = document.createElement('a')
-    link.download = filename
-    link.href = canvas.toDataURL('image/png')
-    link.click()
-  } catch (err) {
-    console.error('Failed to capture image:', err)
-  }
-}
+// Re-export share utilities from the new module
+export { captureAsImage, downloadBlob, useShare } from './share'
 
 export function formatPrice(price) {
-  if (price >= 10000) {
-    return price.toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })
-  }
   return price.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -44,6 +19,8 @@ export function getCategoryLabel(category) {
     stock: 'Stock',
     index: 'Index',
     commodity: 'Commodity',
+    currency: 'Currency',
+    bond: 'Bond',
   }
   return labels[category] || category
 }
@@ -54,6 +31,17 @@ export function getCategoryIcon(category) {
     stock: '📈',
     index: '🏛️',
     commodity: '🛢️',
+    currency: '💵',
+    bond: '📜',
   }
   return icons[category] || '📊'
+}
+
+/**
+ * Legacy shareAsImage — kept for backward compatibility.
+ * Prefer useShare() hook for new code.
+ */
+export async function shareAsImage(element, filename = 'market-move.png') {
+  const blob = await captureAsImage(element)
+  if (blob) downloadBlob(blob, filename)
 }

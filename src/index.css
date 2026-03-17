@@ -109,6 +109,23 @@
   .glow-shock {
     box-shadow: 0 0 30px rgba(255, 214, 0, 0.15), 0 0 60px rgba(255, 214, 0, 0.05);
   }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Improve touch targets on mobile */
+  @media (max-width: 640px) {
+    .glass-hover:active {
+      background: rgba(30, 30, 46, 0.8);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
 }
 
 @keyframes fadeIn {

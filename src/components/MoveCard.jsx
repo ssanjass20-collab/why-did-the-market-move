@@ -1,19 +1,20 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Share2, ArrowUpRight, ArrowDownRight, Minus, Sparkles } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight, Minus, Sparkles } from 'lucide-react'
 import ConfidenceBadge from './ConfidenceBadge'
 import CategoryBadge from './CategoryBadge'
-import { formatPrice, shareAsImage } from '../utils/helpers'
+import ShareMenu from './ShareMenu'
+import { formatPrice } from '../utils/helpers'
+import { useShare } from '../utils/share'
 
 export default function MoveCard({ move, index = 0 }) {
   const cardRef = useRef(null)
+  const { share, shareState } = useShare()
   const isUp = move.direction === 'up'
   const hasData = move.hasData !== false
 
-  const handleShare = (e) => {
-    e.preventDefault()
-    e.stopPropagation()
-    shareAsImage(cardRef.current, `${move.symbol}-move.png`)
+  const handleShare = (mode) => {
+    share({ element: cardRef.current, move, mode })
   }
 
   const changeStr = move.changePercent !== null && move.changePercent !== undefined
@@ -34,12 +35,12 @@ export default function MoveCard({ move, index = 0 }) {
         />
       )}
 
-      <Link to={`/asset/${move.id}`} className="block p-5">
+      <Link to={`/asset/${move.id}`} className="block p-4 sm:p-5">
         {/* Header row */}
         <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold ${
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
                 !hasData
                   ? 'bg-dark-700 text-dark-400'
                   : isUp
@@ -49,8 +50,8 @@ export default function MoveCard({ move, index = 0 }) {
             >
               {move.symbol.slice(0, 3)}
             </div>
-            <div>
-              <h3 className="text-white font-semibold text-[15px] leading-tight">
+            <div className="min-w-0">
+              <h3 className="text-white font-semibold text-[15px] leading-tight truncate">
                 {move.name}
               </h3>
               <div className="flex items-center gap-2 mt-0.5">
@@ -59,13 +60,13 @@ export default function MoveCard({ move, index = 0 }) {
             </div>
           </div>
 
-          <button
-            onClick={handleShare}
-            className="p-1.5 rounded-lg text-dark-500 hover:text-white hover:bg-white/10 transition-all opacity-0 group-hover:opacity-100"
-            title="Share as image"
-          >
-            <Share2 className="h-3.5 w-3.5" />
-          </button>
+          <div className="opacity-0 group-hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+            <ShareMenu
+              onShare={handleShare}
+              shareState={shareState}
+              compact
+            />
+          </div>
         </div>
 
         {/* Price & change */}
@@ -98,18 +99,18 @@ export default function MoveCard({ move, index = 0 }) {
 
         {/* Why */}
         {move.shortWhy && (
-          <p className="text-sm text-dark-200 leading-relaxed mb-3 line-clamp-3">
+          <p className="text-[13px] text-dark-200 leading-relaxed mb-3 line-clamp-2">
             {move.shortWhy}
           </p>
         )}
 
-        {/* What it means */}
+        {/* What it means — compact on mobile */}
         {move.whatItMeans && (
-          <div className="rounded-lg bg-dark-800/60 border border-white/5 p-3 mb-3">
-            <p className="text-[10px] font-semibold text-dark-400 uppercase tracking-wider mb-1">
+          <div className="rounded-lg bg-dark-800/60 border border-white/5 p-2.5 sm:p-3 mb-3">
+            <p className="text-[10px] font-semibold text-dark-400 uppercase tracking-wider mb-0.5">
               What it means for you
             </p>
-            <p className="text-[13px] text-dark-200 leading-relaxed line-clamp-2">
+            <p className="text-xs sm:text-[13px] text-dark-200 leading-relaxed line-clamp-2">
               {move.whatItMeans}
             </p>
           </div>
@@ -131,6 +132,11 @@ export default function MoveCard({ move, index = 0 }) {
           </span>
         </div>
       </Link>
+
+      {/* Watermark for share captures */}
+      <div className="hidden group-[.capturing]:block px-4 py-2 bg-dark-900/50 border-t border-white/5">
+        <span className="text-[9px] text-dark-500">whydidthemarketmove.com</span>
+      </div>
     </div>
   )
 }
