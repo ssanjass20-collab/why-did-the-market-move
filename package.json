@@ -1,8 +1,9 @@
 {
-  "name": "market-moves-app",
+  "name": "why-did-the-market-move",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Markets explained in 30 seconds. Live prices, AI-powered explanations, zero jargon.",
   "scripts": {
     "dev": "node dev-server.js & vite",
     "dev:api": "node dev-server.js",
@@ -11,8 +12,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
     "html2canvas-pro": "^1.5.0",
     "lucide-react": "^0.400.0",
     "react": "^19.0.0",
@@ -22,6 +21,8 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
     "tailwindcss": "^4.0.0",
     "vite": "^6.3.0"
   }

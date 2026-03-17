@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0a0f"/>
+  <!-- Subtle grid -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e1e2e" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.5"/>
+  <!-- Accent glow -->
+  <ellipse cx="600" cy="250" rx="300" ry="150" fill="#6c5ce7" opacity="0.06"/>
+  <!-- Chart line -->
+  <path d="M100 450 L250 380 L400 410 L550 300 L700 340 L850 220 L1000 260 L1100 200" fill="none" stroke="#00e676" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+  <!-- Title -->
+  <text x="600" y="250" text-anchor="middle" fill="white" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800">Why Did The Market Move?</text>
+  <!-- Subtitle -->
+  <text x="600" y="320" text-anchor="middle" fill="#8888a4" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="400">Markets explained in 30 seconds · No jargon · No paywall</text>
+  <!-- Ticker examples -->
+  <text x="280" y="430" text-anchor="middle" fill="#00e676" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">BTC +3.2%</text>
+  <text x="480" y="430" text-anchor="middle" fill="#ff5252" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">OIL -2.8%</text>
+  <text x="680" y="430" text-anchor="middle" fill="#00e676" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">SPX +1.4%</text>
+  <text x="880" y="430" text-anchor="middle" fill="#00e676" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">GOLD +0.9%</text>
+  <!-- Bottom bar -->
+  <rect x="0" y="590" width="1200" height="40" fill="#161622"/>
+  <text x="600" y="616" text-anchor="middle" fill="#5a5a78" font-family="Inter, system-ui, sans-serif" font-size="16">whydidthemarketmove.com · Not financial advice</text>
+</svg>
